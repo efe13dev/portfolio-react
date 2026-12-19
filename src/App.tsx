@@ -36,19 +36,19 @@ function App() {
         <Header />
 
         <div className="container mx-auto max-w-6xl space-y-28 px-6 pb-24 pt-24 md:space-y-36">
-          <div id="about">
+          <div id="about" className="scroll-mt-24">
             <Hero />
           </div>
 
-          <div id="projects">
+          <div id="projects" className="scroll-mt-24">
             <Projects />
           </div>
 
-          <div id="skills">
+          <div id="skills" className="scroll-mt-24">
             <Skills />
           </div>
 
-          <div id="contact">
+          <div id="contact" className="scroll-mt-24">
             <Contact />
           </div>
         </div>

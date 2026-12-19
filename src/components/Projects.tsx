@@ -1,39 +1,68 @@
 import type { Project } from "@/data/projectsData";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
 import { ArrowUpRight, ExternalLink, Github, Play } from "lucide-react";
 
 import { projects } from "@/data/projectsData";
+import { useInView } from "@/lib/useInView";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import { cn } from "@/lib/utils";
 
 const featuredProjects = projects.filter((project) => project.featured);
 const labProjects = projects.filter((project) => !project.featured);
 
-function FeaturedProjectCard({ project, index }: { project: Project; index: number }) {
-  const primaryHref = project.link ?? project.demoUrl;
-  const isHeroCase = index === 0;
+const heroProject = featuredProjects[0];
+const secondaryProjects = featuredProjects.slice(1);
+
+function Reveal({ children, className }: { children: React.ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, threshold: 0.1 });
+  const reduceMotion = useReducedMotion();
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.45, delay: index * 0.06 }}
+    <div
+      ref={ref}
+      className={cn(
+        "transition-all duration-500",
+        reduceMotion || inView ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0",
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
+}
+
+function FeaturedProjectCard({
+  project,
+  index,
+  hero,
+  className,
+}: {
+  project: Project;
+  index: number;
+  hero?: boolean;
+  className?: string;
+}) {
+  const primaryHref = project.link ?? project.demoUrl;
+
+  return (
+    <article
       className={cn(
         "group relative flex flex-col overflow-hidden rounded-2xl border border-[#3d352e]/50 bg-gradient-to-b from-[#161412]/80 to-[#0c0b0a]/95 transition-colors duration-300 hover:border-[#e56b38]/65",
-        isHeroCase ? "lg:col-span-2 lg:grid lg:grid-cols-[1.15fr_1fr]" : "",
+        hero ? "lg:grid lg:grid-cols-[1.15fr_1fr]" : "",
+        className,
       )}
     >
       {/* Escenario visual estilo navegador/dispositivo */}
       <div className="relative flex flex-col border-b border-[#3d352e]/35 bg-[#090807] lg:border-b-0">
-        <div className="flex items-center justify-between border-b border-[#3d352e]/30 px-4 py-2.5 font-mono text-[11px] text-[#b8aea2]/60">
-          <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-3 border-b border-[#3d352e]/30 px-4 py-2.5 font-mono text-[11px] text-[#b8aea2]/70">
+          <div aria-hidden="true" className="flex shrink-0 items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-[#3d352e]" />
             <span className="h-2 w-2 rounded-full bg-[#3d352e]/70" />
             <span className="h-2 w-2 rounded-full bg-[#e56b38]" />
           </div>
-          <span className="truncate px-2">{project.category}</span>
-          <span className="text-[#e56b38]">0{index + 1}</span>
+          <span className="truncate">{project.previewLabel ?? project.category}</span>
         </div>
 
         {project.image ? (
@@ -41,7 +70,10 @@ function FeaturedProjectCard({ project, index }: { project: Project; index: numb
             <img
               src={project.image}
               alt={project.title}
+              width={project.imageWidth}
+              height={project.imageHeight}
               loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c0b0a]/80 via-transparent to-transparent" />
@@ -58,9 +90,7 @@ function FeaturedProjectCard({ project, index }: { project: Project; index: numb
             </span>
           </div>
 
-          <h3 className="font-heading text-2xl font-bold text-[#f4f0ea] md:text-3xl">
-            {project.title}
-          </h3>
+          <h3 className="font-heading text-2xl text-[#f4f0ea] md:text-3xl">{project.title}</h3>
 
           <p className="text-sm font-medium text-[#b8aea2]">{project.description}</p>
 
@@ -89,13 +119,13 @@ function FeaturedProjectCard({ project, index }: { project: Project; index: numb
               >
                 {project.demoUrl ? (
                   <>
-                    <Play className="h-3.5 w-3.5 fill-current" />
+                    <Play aria-hidden="true" className="h-3.5 w-3.5 fill-current" />
                     <span>Ver Demo</span>
                   </>
                 ) : (
                   <>
                     <span>Visitar proyecto</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
+                    <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
                   </>
                 )}
               </a>
@@ -108,14 +138,14 @@ function FeaturedProjectCard({ project, index }: { project: Project; index: numb
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg border border-[#3d352e]/80 bg-[#0c0b0a]/70 px-4 py-2 font-mono text-xs text-[#f4f0ea] transition-colors duration-200 hover:border-[#e56b38] hover:bg-[#3d352e]/30"
               >
-                <Github className="h-3.5 w-3.5 text-[#b8aea2]" />
+                <Github aria-hidden="true" className="h-3.5 w-3.5 text-[#b8aea2]" />
                 <span>Código</span>
               </a>
             ) : null}
           </div>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }
 
@@ -127,7 +157,7 @@ export function Projects() {
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#e56b38]">
             02 // PROYECTOS SELECCIONADOS
           </p>
-          <h2 className="font-heading text-4xl font-bold text-[#f4f0ea] md:text-5xl">
+          <h2 className="font-heading text-4xl text-[#f4f0ea] md:text-5xl">
             Trabajo en producción
           </h2>
         </div>
@@ -137,11 +167,24 @@ export function Projects() {
         </p>
       </div>
 
-      {/* Proyectos principales: el primero ocupa 2 columnas como caso ancla */}
-      <div className="grid gap-6 lg:grid-cols-2">
-        {featuredProjects.map((project, index) => (
-          <FeaturedProjectCard key={project.id} project={project} index={index} />
-        ))}
+      {/* Caso ancla a ancho completo + grid equilibrado de casos secundarios */}
+      <div className="space-y-6">
+        {heroProject ? (
+          <Reveal>
+            <FeaturedProjectCard hero project={heroProject} index={0} />
+          </Reveal>
+        ) : null}
+
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {secondaryProjects.map((project, index) => (
+            <Reveal
+              key={project.id}
+              className={cn(index === 2 ? "md:col-span-2 lg:col-span-1" : "")}
+            >
+              <FeaturedProjectCard project={project} index={index + 1} className="h-full" />
+            </Reveal>
+          ))}
+        </div>
       </div>
 
       {/* Mini-proyectos / Laboratorio en formato de índice editorial compacto */}
@@ -150,7 +193,7 @@ export function Projects() {
           <span className="font-mono text-xs uppercase tracking-wider text-[#b8aea2]">
             Laboratorio & Experimentos interactivos
           </span>
-          <span className="font-mono text-xs text-[#b8aea2]/50">
+          <span className="font-mono text-xs text-[#b8aea2]/85">
             {labProjects.length} proyectos
           </span>
         </div>
@@ -163,7 +206,7 @@ export function Projects() {
             >
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <h3 className="font-heading text-lg font-bold text-[#f4f0ea]">{project.title}</h3>
+                  <h3 className="font-heading text-lg text-[#f4f0ea]">{project.title}</h3>
                   <div className="flex flex-wrap gap-1.5">
                     {project.technologies.map((tech) => (
                       <span
@@ -187,7 +230,7 @@ export function Projects() {
                     className="inline-flex items-center gap-1.5 rounded-lg border border-[#3d352e]/70 bg-[#161412] px-3 py-1.5 font-mono text-xs text-[#f4f0ea] transition-colors hover:border-[#e56b38]"
                   >
                     <span>Probar</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#e56b38]" />
+                    <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 text-[#e56b38]" />
                   </a>
                 ) : null}
                 {project.codeUrl ? (
@@ -197,7 +240,7 @@ export function Projects() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 rounded-lg border border-[#3d352e]/50 px-3 py-1.5 font-mono text-xs text-[#b8aea2] transition-colors hover:border-[#e56b38] hover:text-[#f4f0ea]"
                   >
-                    <Github className="h-3.5 w-3.5" />
+                    <Github aria-hidden="true" className="h-3.5 w-3.5" />
                     <span>Repo</span>
                   </a>
                 ) : null}

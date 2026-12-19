@@ -4,7 +4,7 @@ export function Footer() {
   return (
     <footer className="relative z-10 border-t border-[#3d352e]/35 bg-[#0c0b0a]/90 py-8 backdrop-blur-md">
       <div className="container mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 sm:flex-row">
-        <div className="flex items-center gap-3 font-mono text-xs text-[#b8aea2]/70">
+        <div className="flex items-center gap-3 font-mono text-xs text-[#b8aea2]/85">
           <span className="font-semibold text-[#f4f0ea]">efe_13</span>
           <span className="text-[#3d352e]">/</span>
           <span>Francisco Antonio Lorca Mulero</span>
@@ -19,8 +19,7 @@ export function Footer() {
             rel="noopener noreferrer"
             className="rounded-lg border border-[#3d352e]/50 bg-[#161412]/70 p-2.5 text-[#b8aea2] transition-colors hover:border-[#e56b38] hover:text-[#f4f0ea]"
           >
-            {" "}
-            <Github className="h-4 w-4" />
+            <Github aria-hidden="true" className="h-4 w-4" />
           </a>
           <a
             href="https://www.linkedin.com/in/efe13-dev/"
@@ -29,14 +28,14 @@ export function Footer() {
             rel="noopener noreferrer"
             className="rounded-lg border border-[#3d352e]/50 bg-[#161412]/70 p-2.5 text-[#b8aea2] transition-colors hover:border-[#e56b38] hover:text-[#f4f0ea]"
           >
-            <Linkedin className="h-4 w-4" />
+            <Linkedin aria-hidden="true" className="h-4 w-4" />
           </a>
           <a
             href="mailto:efe13dev@gmail.com"
             aria-label="Email"
             className="rounded-lg border border-[#3d352e]/50 bg-[#161412]/70 p-2.5 text-[#b8aea2] transition-colors hover:border-[#e56b38] hover:text-[#f4f0ea]"
           >
-            <Mail className="h-4 w-4" />
+            <Mail aria-hidden="true" className="h-4 w-4" />
           </a>
         </div>
       </div>

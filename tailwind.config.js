@@ -15,23 +15,10 @@ export default {
         secondary: "#3d352e",
         accent: "#e56b38",
       },
-      fontSize: {
-        sm: "0.750rem",
-        base: "1rem",
-        xl: "1.333rem",
-        "2xl": "1.777rem",
-        "3xl": "2.369rem",
-        "4xl": "3.158rem",
-        "5xl": "4.210rem",
-      },
       fontFamily: {
         heading: ["Artifika", "serif"],
         body: ["Plus Jakarta Sans", "system-ui", "sans-serif"],
         mono: ["JetBrains Mono", "monospace"],
-      },
-      fontWeight: {
-        normal: "400",
-        bold: "700",
       },
     },
   },

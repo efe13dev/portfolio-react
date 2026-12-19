@@ -6,6 +6,9 @@ export interface Project {
   details: string;
   technologies: string[];
   image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  previewLabel?: string;
   link?: string;
   demoUrl?: string;
   codeUrl?: string;
@@ -18,6 +21,9 @@ export const projects: Project[] = [
     title: "Protectora Huellas",
     category: "Plataforma Web Pública",
     image: "./huellas-opt.v2.webp",
+    imageWidth: 1200,
+    imageHeight: 602,
+    previewLabel: "huellas-protectora.vercel.app",
     description: "Portal web para adopción de animales y contacto con la protectora",
     details:
       "Ofrece catálogo actualizado de animales en adopción, fichas detalladas y canal directo con el equipo de la protectora.",
@@ -31,6 +37,9 @@ export const projects: Project[] = [
     title: "App Gestión Huellas",
     category: "Backoffice & Autenticación",
     image: "./huellas-form-opt.webp",
+    imageWidth: 800,
+    imageHeight: 394,
+    previewLabel: "huellas-gestion.vercel.app",
     description: "Panel interno para administrar adopciones y catálogo",
     details:
       "Permite al equipo autenticado gestionar altas, bajas y estados de adopción de los animales publicados en la web principal, con optimización automática de imágenes.",
@@ -44,6 +53,9 @@ export const projects: Project[] = [
     title: "Qué Comemos Hoy",
     category: "Aplicación Móvil Android",
     image: "./que-comemos-hoy-opt.webp",
+    imageWidth: 800,
+    imageHeight: 566,
+    previewLabel: "Android · Expo",
     description: "Planificador de menú semanal y recetario sincronizado en la nube",
     details:
       "Aplicación Android nativa con Expo que permite organizar las comidas de la semana y consultar recetas persistidas en Supabase y PostgreSQL.",
@@ -56,6 +68,9 @@ export const projects: Project[] = [
     title: "Meetups",
     category: "Full Stack Web App",
     image: "./meetups-opt.webp",
+    imageWidth: 800,
+    imageHeight: 394,
+    previewLabel: "React · Node.js · MySQL",
     description: "Plataforma para organizar eventos e inscripciones de usuarios",
     details:
       "Incluye registro de cuentas, creación de eventos presenciales o remotos y gestión de asistentes respaldada por Node.js y MySQL.",
@@ -68,7 +83,6 @@ export const projects: Project[] = [
     id: 5,
     title: "Juego de Memoria",
     category: "Frontend Interactiva",
-    image: "./parejas-opt.v2.webp",
     description: "Tablero de 16 cartas para encontrar parejas en el menor número de intentos",
     details:
       "Implementación en JavaScript puro con control de estado de turnos, animaciones de volteo y contador de movimientos.",
@@ -80,7 +94,6 @@ export const projects: Project[] = [
     id: 6,
     title: "Tres en Raya",
     category: "Frontend Interactiva",
-    image: "./tic-tac-toe-opt.v2.webp",
     description: "Clásico Tic-Tac-Toe con detección de jugadas ganadoras y marcador",
     details:
       "Construido con React y Vite para practicar estado inmutable, historial de turnos y reinicio rápido de partidas.",

@@ -1,10 +1,8 @@
-"use client";
-
-import { useInView, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
   Database,
   FileCode,
+  LayoutGrid,
   Palette,
   Server,
   Shuffle,
@@ -32,6 +30,8 @@ import {
   SiTypescript,
 } from "react-icons/si";
 
+import { useInView } from "@/lib/useInView";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import { cn } from "@/lib/utils";
 
 interface Skill {
@@ -70,11 +70,11 @@ const categories: SkillCategory[] = [
   {
     id: "lenguajes",
     name: "Lenguajes",
-    icon: <FileCode className="h-3.5 w-3.5" />,
+    icon: <FileCode aria-hidden="true" className="h-3.5 w-3.5" />,
     skills: [
       {
         name: "TypeScript",
-        icon: <SiTypescript className="h-5 w-5" />,
+        icon: <SiTypescript aria-hidden="true" className="h-5 w-5" />,
         color: "#3178C6",
         description: "Tipado estático y genéricos",
         docsUrl: "https://www.typescriptlang.org/docs/",
@@ -82,9 +82,9 @@ const categories: SkillCategory[] = [
       },
       {
         name: "JavaScript",
-        icon: <SiJavascript className="h-5 w-5" />,
+        icon: <SiJavascript aria-hidden="true" className="h-5 w-5" />,
         color: "#F7DF1E",
-        description: "ES2023+, Async/Await",
+        description: "ES2023+ y asincronía",
         docsUrl: "https://developer.mozilla.org/es/docs/Web/JavaScript",
       },
     ],
@@ -92,11 +92,11 @@ const categories: SkillCategory[] = [
   {
     id: "frameworks",
     name: "Frameworks",
-    icon: <Sparkles className="h-3.5 w-3.5" />,
+    icon: <Sparkles aria-hidden="true" className="h-3.5 w-3.5" />,
     skills: [
       {
         name: "React",
-        icon: <SiReact className="h-5 w-5" />,
+        icon: <SiReact aria-hidden="true" className="h-5 w-5" />,
         color: "#61DAFB",
         description: "Hooks, Context y RSC",
         docsUrl: "https://react.dev/",
@@ -104,16 +104,16 @@ const categories: SkillCategory[] = [
       },
       {
         name: "Next.js",
-        icon: <SiNextdotjs className="h-5 w-5" />,
+        icon: <SiNextdotjs aria-hidden="true" className="h-5 w-5" />,
         color: "#F4F0EA",
-        description: "App Router, SSR, ISR",
+        description: "App Router, SSR e ISR",
         docsUrl: "https://nextjs.org/docs",
       },
       {
         name: "Astro",
-        icon: <SiAstro className="h-5 w-5" />,
+        icon: <SiAstro aria-hidden="true" className="h-5 w-5" />,
         color: "#FF5D01",
-        description: "Islas y Content Collections",
+        description: "Islas y contenido",
         docsUrl: "https://docs.astro.build",
       },
     ],
@@ -121,28 +121,28 @@ const categories: SkillCategory[] = [
   {
     id: "estilos",
     name: "Estilos",
-    icon: <Palette className="h-3.5 w-3.5" />,
+    icon: <Palette aria-hidden="true" className="h-3.5 w-3.5" />,
     skills: [
       {
         name: "Tailwind CSS",
-        icon: <SiTailwindcss className="h-5 w-5" />,
+        icon: <SiTailwindcss aria-hidden="true" className="h-5 w-5" />,
         color: "#38BDF8",
-        description: "Utility-first y design tokens",
+        description: "Utility-first y tokens",
         docsUrl: "https://tailwindcss.com/docs",
         featured: true,
       },
       {
         name: "CSS",
-        icon: <SiCss3 className="h-5 w-5" />,
+        icon: <SiCss3 aria-hidden="true" className="h-5 w-5" />,
         color: "#1572B6",
         description: "Grid, Flexbox y variables",
         docsUrl: "https://developer.mozilla.org/es/docs/Web/CSS",
       },
       {
         name: "shadcn/ui",
-        icon: <SiShadcnui className="h-5 w-5" />,
+        icon: <SiShadcnui aria-hidden="true" className="h-5 w-5" />,
         color: "#E4E4E7",
-        description: "Componentes accesibles",
+        description: "UI accesible y Radix",
         docsUrl: "https://ui.shadcn.com/",
       },
     ],
@@ -150,25 +150,25 @@ const categories: SkillCategory[] = [
   {
     id: "backend",
     name: "Backend",
-    icon: <Server className="h-3.5 w-3.5" />,
+    icon: <Server aria-hidden="true" className="h-3.5 w-3.5" />,
     skills: [
       {
         name: "Node.js",
-        icon: <SiNodedotjs className="h-5 w-5" />,
+        icon: <SiNodedotjs aria-hidden="true" className="h-5 w-5" />,
         color: "#5FA04E",
         description: "Event Loop y Streams",
         docsUrl: "https://nodejs.org/en/docs",
       },
       {
         name: "Hono",
-        icon: <SiHono className="h-5 w-5" />,
+        icon: <SiHono aria-hidden="true" className="h-5 w-5" />,
         color: "#E36002",
-        description: "Framework web ultraligero",
+        description: "API web ultraligera",
         docsUrl: "https://hono.dev/docs/",
       },
       {
         name: "Supabase",
-        icon: <SiSupabase className="h-5 w-5" />,
+        icon: <SiSupabase aria-hidden="true" className="h-5 w-5" />,
         color: "#3ECF8E",
         description: "Auth, Realtime y Storage",
         docsUrl: "https://supabase.com/docs",
@@ -179,11 +179,11 @@ const categories: SkillCategory[] = [
   {
     id: "bases-de-datos",
     name: "Bases de datos",
-    icon: <Database className="h-3.5 w-3.5" />,
+    icon: <Database aria-hidden="true" className="h-3.5 w-3.5" />,
     skills: [
       {
         name: "PostgreSQL",
-        icon: <SiPostgresql className="h-5 w-5" />,
+        icon: <SiPostgresql aria-hidden="true" className="h-5 w-5" />,
         color: "#4DA8DA",
         description: "JSONB, CTEs y triggers",
         docsUrl: "https://www.postgresql.org/docs/",
@@ -191,23 +191,23 @@ const categories: SkillCategory[] = [
       },
       {
         name: "MySQL",
-        icon: <SiMysql className="h-5 w-5" />,
-        color: "#4479A1",
-        description: "Relacional e índices",
+        icon: <SiMysql aria-hidden="true" className="h-5 w-5" />,
+        color: "#5BA4CF",
+        description: "SQL relacional e índices",
         docsUrl: "https://dev.mysql.com/doc/",
       },
       {
         name: "SQLite",
-        icon: <SiSqlite className="h-5 w-5" />,
+        icon: <SiSqlite aria-hidden="true" className="h-5 w-5" />,
         color: "#00A8E1",
-        description: "Embebida, sin servidor",
+        description: "SQL embebida ligera",
         docsUrl: "https://www.sqlite.org/docs.html",
       },
       {
         name: "Drizzle ORM",
-        icon: <SiDrizzle className="h-5 w-5" />,
+        icon: <SiDrizzle aria-hidden="true" className="h-5 w-5" />,
         color: "#C5F74E",
-        description: "ORM TypeScript type-safe",
+        description: "ORM SQL type-safe",
         docsUrl: "https://orm.drizzle.team/docs/overview",
       },
     ],
@@ -215,21 +215,21 @@ const categories: SkillCategory[] = [
   {
     id: "devops",
     name: "DevOps & Móvil",
-    icon: <Workflow className="h-3.5 w-3.5" />,
+    icon: <Workflow aria-hidden="true" className="h-3.5 w-3.5" />,
     skills: [
       {
         name: "Git",
-        icon: <SiGit className="h-5 w-5" />,
+        icon: <SiGit aria-hidden="true" className="h-5 w-5" />,
         color: "#F05032",
-        description: "Branching, Rebase y CI/CD",
+        description: "Branching y CI/CD",
         docsUrl: "https://git-scm.com/doc",
         featured: true,
       },
       {
         name: "React Native",
-        icon: <Smartphone className="h-5 w-5" />,
+        icon: <Smartphone aria-hidden="true" className="h-5 w-5" />,
         color: "#61DAFB",
-        description: "Móvil multiplataforma",
+        description: "Apps móviles con Expo",
         docsUrl: "https://reactnative.dev/docs/getting-started",
       },
     ],
@@ -244,16 +244,9 @@ const allSkills: FlatSkill[] = categories.flatMap((category) =>
   })),
 );
 
-function getChipDimensions(skill: FlatSkill, compact: boolean) {
-  if (compact) {
-    const w = skill.featured ? 172 : 154;
-    const h = 58;
-
-    return { w, h };
-  }
-
-  const w = skill.featured ? 224 : 198;
-  const h = skill.featured ? 74 : 68;
+function getChipDimensions(skill: FlatSkill) {
+  const w = skill.featured ? 252 : 228;
+  const h = skill.featured ? 76 : 70;
 
   return { w, h };
 }
@@ -262,11 +255,52 @@ const CLICK_DISTANCE_LIMIT = 6;
 const MIN_SPEED = 0.12;
 const CRUISE_SPEED = 0.22;
 const MAX_SPEED = 7;
+const SEPARATION_GAP = 6;
+
+function separateBodies(bodies: PhysicsBody[], width: number, height: number) {
+  const pad = 10;
+
+  for (let pass = 0; pass < 12; pass++) {
+    let moved = false;
+
+    for (let i = 0; i < bodies.length; i++) {
+      for (let j = i + 1; j < bodies.length; j++) {
+        const a = bodies[i];
+        const b = bodies[j];
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const overlapX = (a.w + b.w) / 2 + SEPARATION_GAP - Math.abs(dx);
+        const overlapY = (a.h + b.h) / 2 + SEPARATION_GAP - Math.abs(dy);
+
+        if (overlapX > 0 && overlapY > 0) {
+          moved = true;
+
+          const nx = overlapX < overlapY ? (dx >= 0 ? 1 : -1) : 0;
+          const ny = overlapX < overlapY ? 0 : dy >= 0 ? 1 : -1;
+          const overlap = Math.min(overlapX, overlapY);
+
+          a.x -= nx * (overlap * 0.5);
+          a.y -= ny * (overlap * 0.5);
+          b.x += nx * (overlap * 0.5);
+          b.y += ny * (overlap * 0.5);
+
+          a.x = Math.min(Math.max(a.x, a.w / 2 + pad), width - a.w / 2 - pad);
+          a.y = Math.min(Math.max(a.y, a.h / 2 + pad), height - a.h / 2 - pad);
+          b.x = Math.min(Math.max(b.x, b.w / 2 + pad), width - b.w / 2 - pad);
+          b.y = Math.min(Math.max(b.y, b.h / 2 + pad), height - b.h / 2 - pad);
+        }
+      }
+    }
+
+    if (!moved) break;
+  }
+}
 
 function PhysicsSkillArena({ activeCategory }: { activeCategory: string | null }) {
   const arenaRef = useRef<HTMLDivElement>(null);
   const chipRefs = useRef<(HTMLDivElement | null)[]>([]);
   const bodiesRef = useRef<PhysicsBody[]>([]);
+  const arenaSizeRef = useRef({ width: 0, height: 0 });
   const hoveredIndexRef = useRef<number>(-1);
   const dragRef = useRef<{
     index: number;
@@ -279,7 +313,7 @@ function PhysicsSkillArena({ activeCategory }: { activeCategory: string | null }
     lastTime: number;
   } | null>(null);
 
-  const isInView = useInView(arenaRef, { amount: 0.1 });
+  const isInView = useInView(arenaRef, { threshold: 0.1 });
 
   const shakeBodies = useCallback(() => {
     bodiesRef.current.forEach((body) => {
@@ -297,17 +331,31 @@ function PhysicsSkillArena({ activeCategory }: { activeCategory: string | null }
 
     if (!arena) return;
 
+    const syncChipStyles = () => {
+      bodiesRef.current.forEach((body, i) => {
+        const el = chipRefs.current[i];
+
+        if (el) {
+          el.style.width = `${body.w}px`;
+          el.style.height = `${body.h}px`;
+          el.style.transform = `translate3d(${body.x - body.w / 2}px, ${body.y - body.h / 2}px, 0) rotate(${body.angle}rad)`;
+        }
+      });
+    };
+
     const initBodies = () => {
       const width = arena.clientWidth;
       const height = arena.clientHeight;
-      const compact = width < 640;
-      const cols = compact ? 2 : width < 960 ? 3 : 4;
+
+      arenaSizeRef.current = { width, height };
+
+      const cols = width < 960 ? 3 : 4;
       const rows = Math.ceil(allSkills.length / cols);
       const cellW = width / cols;
       const cellH = height / rows;
 
       bodiesRef.current = allSkills.map((skill, i) => {
-        const { w, h } = getChipDimensions(skill, compact);
+        const { w, h } = getChipDimensions(skill);
         const col = i % cols;
         const row = Math.floor(i / cols);
         const cx = cellW * (col + 0.5) + (Math.random() - 0.5) * 18;
@@ -329,6 +377,9 @@ function PhysicsSkillArena({ activeCategory }: { activeCategory: string | null }
           h,
         };
       });
+
+      separateBodies(bodiesRef.current, width, height);
+      syncChipStyles();
     };
 
     initBodies();
@@ -343,17 +394,37 @@ function PhysicsSkillArena({ activeCategory }: { activeCategory: string | null }
 
       if (!width || !height) return;
 
-      const compact = width < 640;
+      const prevWidth = arenaSizeRef.current.width;
+      const prevHeight = arenaSizeRef.current.height;
       const pad = 10;
 
+      arenaSizeRef.current = { width, height };
+
+      const significantResize =
+        prevWidth > 0 &&
+        prevHeight > 0 &&
+        (Math.abs(width - prevWidth) > 40 || Math.abs(height - prevHeight) > 40);
+
       bodiesRef.current.forEach((body, i) => {
-        const { w, h } = getChipDimensions(allSkills[i], compact);
+        const { w, h } = getChipDimensions(allSkills[i]);
 
         body.w = w;
         body.h = h;
+
+        if (significantResize) {
+          body.x = (body.x / prevWidth) * width;
+          body.y = (body.y / prevHeight) * height;
+        }
+
         body.x = Math.min(Math.max(body.x, w / 2 + pad), width - w / 2 - pad);
         body.y = Math.min(Math.max(body.y, h / 2 + pad), height - h / 2 - pad);
       });
+
+      if (significantResize) {
+        separateBodies(bodiesRef.current, width, height);
+      }
+
+      syncChipStyles();
     });
 
     resizeObserver.observe(arena);
@@ -375,8 +446,7 @@ function PhysicsSkillArena({ activeCategory }: { activeCategory: string | null }
 
       prevTime = now;
 
-      const width = arena.clientWidth;
-      const height = arena.clientHeight;
+      const { width, height } = arenaSizeRef.current;
       const bodies = bodiesRef.current;
       const draggedIndex = dragRef.current?.index ?? -1;
       const hoveredIndex = hoveredIndexRef.current;
@@ -482,7 +552,7 @@ function PhysicsSkillArena({ activeCategory }: { activeCategory: string | null }
         }
       }
 
-      // Sincronizar DOM directamente sin re-render de React
+      // Sincronizar DOM directamente sin re-render de React: solo transform
       for (let i = 0; i < bodies.length; i++) {
         const el = chipRefs.current[i];
 
@@ -490,8 +560,6 @@ function PhysicsSkillArena({ activeCategory }: { activeCategory: string | null }
 
         const b = bodies[i];
 
-        el.style.width = `${b.w}px`;
-        el.style.height = `${b.h}px`;
         el.style.transform = `translate3d(${b.x - b.w / 2}px, ${b.y - b.h / 2}px, 0) rotate(${b.angle}rad)`;
       }
 
@@ -545,14 +613,12 @@ function PhysicsSkillArena({ activeCategory }: { activeCategory: string | null }
     const now = performance.now();
     const dt = Math.max(8, now - drag.lastTime);
     const pad = 8;
+    const { width, height } = arenaSizeRef.current;
 
-    const nextX = Math.min(
-      Math.max(px - drag.offsetX, body.w / 2 + pad),
-      arena.clientWidth - body.w / 2 - pad,
-    );
+    const nextX = Math.min(Math.max(px - drag.offsetX, body.w / 2 + pad), width - body.w / 2 - pad);
     const nextY = Math.min(
       Math.max(py - drag.offsetY, body.h / 2 + pad),
-      arena.clientHeight - body.h / 2 - pad,
+      height - body.h / 2 - pad,
     );
 
     body.vx = Math.max(-MAX_SPEED, Math.min(MAX_SPEED, ((px - drag.lastX) / dt) * 14));
@@ -593,7 +659,7 @@ function PhysicsSkillArena({ activeCategory }: { activeCategory: string | null }
       {/* Barra superior tipo consola */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#3d352e]/40 bg-[#090807] px-4 py-2.5">
         <div className="flex items-center gap-2 font-mono text-[11px] text-[#b8aea2]/70">
-          <span className="h-2 w-2 rounded-full bg-[#e56b38]" />
+          <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[#e56b38]" />
           <span>ARENA FÍSICA 2D // ARRASTRA Y LANZA LAS TARJETAS · CLIC PARA DOCS</span>
         </div>
 
@@ -602,13 +668,13 @@ function PhysicsSkillArena({ activeCategory }: { activeCategory: string | null }
           onClick={shakeBodies}
           className="inline-flex items-center gap-1.5 rounded-lg border border-[#3d352e]/70 bg-[#161412] px-3 py-1 font-mono text-xs text-[#f4f0ea] transition-colors hover:border-[#e56b38] hover:text-[#e56b38]"
         >
-          <Shuffle className="h-3 w-3" />
+          <Shuffle aria-hidden="true" className="h-3 w-3" />
           <span>Impulsar</span>
         </button>
       </div>
 
       {/* Contenedor fijo con física en vivo */}
-      <div ref={arenaRef} className="relative h-[540px] w-full overflow-hidden sm:h-[500px]">
+      <div ref={arenaRef} className="relative h-[560px] w-full overflow-hidden">
         <div
           className="pointer-events-none absolute inset-0 opacity-20"
           style={{
@@ -621,12 +687,21 @@ function PhysicsSkillArena({ activeCategory }: { activeCategory: string | null }
 
         {allSkills.map((skill, index) => {
           const isDimmed = activeCategory !== null && skill.categoryId !== activeCategory;
+          const isBoosted = activeCategory !== null && skill.categoryId === activeCategory;
 
           return (
             <div
               key={skill.name}
               ref={(el) => {
                 chipRefs.current[index] = el;
+              }}
+              role="link"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  window.open(skill.docsUrl, "_blank", "noopener,noreferrer");
+                }
               }}
               onPointerEnter={() => {
                 hoveredIndexRef.current = index;
@@ -640,22 +715,24 @@ function PhysicsSkillArena({ activeCategory }: { activeCategory: string | null }
               onPointerCancel={(e) => handlePointerUp(index, e)}
               style={{ "--skill": skill.color, willChange: "transform" } as React.CSSProperties}
               className={cn(
-                "group absolute left-0 top-0 cursor-grab touch-none select-none active:z-30 active:cursor-grabbing",
+                "group absolute left-0 top-0 cursor-grab touch-none select-none focus-visible:outline-none active:z-30 active:cursor-grabbing",
                 "transition-opacity duration-300",
                 isDimmed ? "opacity-25" : "opacity-100",
               )}
             >
               <div
                 className={cn(
-                  "relative flex h-full w-full items-center gap-3 overflow-hidden rounded-2xl border bg-[#161412]/95 px-3.5 shadow-xl shadow-black/40 transition-colors duration-200",
+                  "relative flex h-full w-full items-center gap-3 overflow-hidden rounded-2xl border bg-[#161412]/95 px-3.5 shadow-xl shadow-black/40 transition-all duration-200",
                   skill.featured
                     ? "border-[#e56b38]/55 hover:border-[#f59e0b]"
-                    : "hover:border-[color:var(--skill)]/65 border-[#3d352e]/70",
+                    : "border-[#3d352e]/70 hover:border-[#e56b38]/80",
+                  isBoosted ? "border-[#e56b38]/90 shadow-[0_0_18px_rgba(229,107,56,0.25)]" : "",
+                  "group-focus-visible:border-[#e56b38]",
                 )}
               >
                 {skill.featured ? (
                   <span
-                    aria-hidden
+                    aria-hidden="true"
                     className="pointer-events-none absolute inset-x-0 top-0 h-0.5"
                     style={{
                       background: `linear-gradient(to right, transparent, ${skill.color}, transparent)`,
@@ -664,6 +741,7 @@ function PhysicsSkillArena({ activeCategory }: { activeCategory: string | null }
                 ) : null}
 
                 <div
+                  aria-hidden="true"
                   className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/5 bg-[#0c0b0a]/80"
                   style={{ color: skill.color }}
                 >
@@ -672,9 +750,7 @@ function PhysicsSkillArena({ activeCategory }: { activeCategory: string | null }
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
-                    <p className="truncate text-xs font-semibold text-[#f4f0ea] sm:text-sm">
-                      {skill.name}
-                    </p>
+                    <p className="truncate text-sm font-semibold text-[#f4f0ea]">{skill.name}</p>
                     {skill.featured ? (
                       <span className="hidden rounded bg-[#e56b38]/20 px-1.5 py-0.5 font-mono text-[9px] uppercase text-[#e56b38] sm:inline">
                         Core
@@ -684,7 +760,10 @@ function PhysicsSkillArena({ activeCategory }: { activeCategory: string | null }
                   <p className="truncate text-[11px] text-[#b8aea2]/75">{skill.description}</p>
                 </div>
 
-                <ArrowUpRight className="hidden h-3.5 w-3.5 shrink-0 text-[#b8aea2]/35 transition-colors group-hover:text-[#e56b38] sm:block" />
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="hidden h-3.5 w-3.5 shrink-0 text-[#b8aea2]/35 transition-colors group-hover:text-[#e56b38] sm:block"
+                />
               </div>
             </div>
           );
@@ -694,9 +773,80 @@ function PhysicsSkillArena({ activeCategory }: { activeCategory: string | null }
   );
 }
 
+function SkillGrid({ activeCategory }: { activeCategory: string | null }) {
+  const visibleSkills =
+    activeCategory === null
+      ? allSkills
+      : allSkills.filter((skill) => skill.categoryId === activeCategory);
+
+  return (
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {visibleSkills.map((skill) => (
+        <a
+          key={skill.name}
+          href={skill.docsUrl}
+          target="_blank"
+          rel="noreferrer"
+          className={cn(
+            "group flex items-center gap-3 rounded-xl border bg-[#161412]/80 p-3.5 transition-colors duration-200 hover:border-[#e56b38]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e56b38]",
+            skill.featured ? "border-[#e56b38]/45" : "border-[#3d352e]/50",
+          )}
+        >
+          <div
+            aria-hidden="true"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/5 bg-[#0c0b0a]/80"
+            style={{ color: skill.color }}
+          >
+            {skill.icon}
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-1.5">
+              <p className="truncate text-sm font-semibold text-[#f4f0ea]">{skill.name}</p>
+              {skill.featured ? (
+                <span className="rounded bg-[#e56b38]/20 px-1.5 py-0.5 font-mono text-[9px] uppercase text-[#e56b38]">
+                  Core
+                </span>
+              ) : null}
+            </div>
+            <p className="truncate text-xs text-[#b8aea2]/85">{skill.description}</p>
+          </div>
+          <ArrowUpRight
+            aria-hidden="true"
+            className="h-3.5 w-3.5 shrink-0 text-[#b8aea2]/35 transition-colors group-hover:text-[#e56b38]"
+          />
+        </a>
+      ))}
+    </div>
+  );
+}
+
+function useCompactViewport() {
+  const [compact, setCompact] = useState(() => window.matchMedia("(max-width: 767px)").matches);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 767px)");
+    const handleChange = () => setCompact(mediaQuery.matches);
+
+    mediaQuery.addEventListener("change", handleChange);
+
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, []);
+
+  return compact;
+}
+
 export function Skills() {
-  const reduceMotion = useReducedMotion() ?? false;
+  const reduceMotion = useReducedMotion();
+  const compact = useCompactViewport();
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const [gridOverride, setGridOverride] = useState<boolean | null>(null);
+
+  const defaultGrid = compact || reduceMotion;
+  const showGrid = gridOverride ?? defaultGrid;
+
+  useEffect(() => {
+    setGridOverride(null);
+  }, [defaultGrid]);
 
   return (
     <section className="relative space-y-8">
@@ -705,13 +855,12 @@ export function Skills() {
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#e56b38]">
             03 // STACK & HERRAMIENTAS
           </p>
-          <h2 className="font-heading text-4xl font-bold text-[#f4f0ea] md:text-5xl">
-            Habilidades técnicas
-          </h2>
+          <h2 className="font-heading text-4xl text-[#f4f0ea] md:text-5xl">Habilidades técnicas</h2>
         </div>
         <p className="max-w-md text-sm leading-relaxed text-[#b8aea2]/80">
-          Arrastra y lanza las tarjetas dentro de la caja o filtra por disciplina para resaltar cada
-          bloque del stack.
+          {showGrid
+            ? "Filtra por disciplina y accede a la documentación oficial de cada tecnología del stack."
+            : "Arrastra y lanza las tarjetas dentro de la caja o filtra por disciplina para resaltar cada bloque del stack."}
         </p>
       </div>
 
@@ -745,31 +894,36 @@ export function Skills() {
                   : "border-[#3d352e]/60 bg-[#161412]/70 text-[#b8aea2] hover:border-[#e56b38]/60 hover:text-[#f4f0ea]",
               )}
             >
-              <span>{category.icon}</span>
+              <span aria-hidden="true">{category.icon}</span>
               <span>{category.name}</span>
             </button>
           );
         })}
+
+        {!reduceMotion && !compact ? (
+          <button
+            type="button"
+            onClick={() => setGridOverride(!showGrid)}
+            aria-label={showGrid ? "Cambiar a vista Arena 2D" : "Cambiar a vista Cuadrícula"}
+            className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-[#3d352e]/70 bg-[#161412]/80 px-3 py-1.5 font-mono text-xs text-[#f4f0ea] transition-colors hover:border-[#e56b38] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e56b38]"
+          >
+            {showGrid ? (
+              <>
+                <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-[#e56b38]" />
+                <span>Arena 2D</span>
+              </>
+            ) : (
+              <>
+                <LayoutGrid aria-hidden="true" className="h-3.5 w-3.5 text-[#e56b38]" />
+                <span>Cuadrícula</span>
+              </>
+            )}
+          </button>
+        ) : null}
       </div>
 
-      {reduceMotion ? (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {allSkills.map((skill) => (
-            <a
-              key={skill.name}
-              href={skill.docsUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-3 rounded-xl border border-[#3d352e]/50 bg-[#161412]/80 p-3.5"
-            >
-              <div style={{ color: skill.color }}>{skill.icon}</div>
-              <div>
-                <p className="text-sm font-semibold text-[#f4f0ea]">{skill.name}</p>
-                <p className="text-xs text-[#b8aea2]/70">{skill.description}</p>
-              </div>
-            </a>
-          ))}
-        </div>
+      {showGrid ? (
+        <SkillGrid activeCategory={activeCategory} />
       ) : (
         <PhysicsSkillArena activeCategory={activeCategory} />
       )}
